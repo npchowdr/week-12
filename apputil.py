@@ -6,8 +6,23 @@ import matplotlib.pyplot as plt
 
 
 def update_board(current_board):
-    # your code here ...
-    updated_board = current_board
+    padded_board = np.pad(current_board, 1, mode="constant")
+    height, width = current_board.shape
+    neighbor_counts = np.zeros(current_board.shape, dtype=int)
+
+    for row_offset in range(3):
+        for column_offset in range(3):
+            if row_offset == 1 and column_offset == 1:
+                continue
+            neighbor_counts += padded_board[
+                row_offset:row_offset + height,
+                column_offset:column_offset + width,
+            ]
+
+    updated_board = (
+        (neighbor_counts == 3)
+        | ((current_board == 1) & (neighbor_counts == 2))
+    ).astype(current_board.dtype)
 
     return updated_board
 
